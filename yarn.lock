@@ -4228,18 +4228,18 @@ __metadata:
   linkType: hard
 
 "@rollup/plugin-url@npm:^8.0.0":
-  version: 8.0.2
-  resolution: "@rollup/plugin-url@npm:8.0.2"
+  version: 8.1.0
+  resolution: "@rollup/plugin-url@npm:8.1.0"
   dependencies:
-    "@rollup/pluginutils": "npm:^5.0.1"
+    "@rollup/pluginutils": "npm:^5.6.0"
     make-dir: "npm:^3.1.0"
     mime: "npm:^3.0.0"
   peerDependencies:
-    rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0
+    rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0
   peerDependenciesMeta:
     rollup:
       optional: true
-  checksum: 10c0/8e89a2716da2c811888569de1a5a9df715491a8c1f7bc1ddd2b0ad74afcc5bf079b4e8b12b4663ed29e99f40fd88fa00c33f0dd3deb91de2457b37fcb72eb0b3
+  checksum: 10c0/103f3ec2e0b82ce88f78f84cdf15d29f123ad9e25edd9485eb8c63f49f7275dd83cc6268dfcd6e1784b322ef717ea0960b247b69433d5faf56c3769cc206ad82
   languageName: node
   linkType: hard
 
