@@ -222,7 +222,7 @@ it("renders ConnectModal correctly", () => {
    .c2 {
      align-items: center;
      background: linear-gradient(139.73deg, #FFFFFF 0%, #71BE63 100%);
-     border-bottom: 1px solid #E7E3EB;
+     border-bottom: 1px solid #E0E8DA;
      display: flex;
      padding: 12px 24px;
    }
@@ -242,7 +242,7 @@ it("renders ConnectModal correctly", () => {
      overflow: hidden;
      background: #FFFFFF;
      box-shadow: 0px 20px 36px -8px rgba(14, 14, 44, 0.1),0px 1px 1px rgba(0, 0, 0, 0.05);
-     border: 1px solid #E7E3EB;
+     border: 1px solid #E0E8DA;
      border-radius: 32px;
      width: 100%;
      max-height: 100vh;
@@ -260,7 +260,7 @@ it("renders ConnectModal correctly", () => {
    }
 
    .c13 {
-     border-bottom: 1px solid #E7E3EB;
+     border-bottom: 1px solid #E0E8DA;
    }
 
    @media screen and (min-width: 576px) {

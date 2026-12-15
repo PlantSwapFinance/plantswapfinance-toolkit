@@ -235,7 +235,7 @@ it("renders correctly", () => {
    }
 
    .c25 {
-     color: #0098A1;
+     color: #0E3921;
      font-size: 14px;
      font-weight: 400;
      line-height: 1.5;
@@ -273,7 +273,7 @@ it("renders correctly", () => {
    }
 
    .c11:hover {
-     background-color: #EFF4F5;
+     background-color: #EAF3E5;
    }
 
    .c11.rainbow {
@@ -308,7 +308,7 @@ it("renders correctly", () => {
    }
 
    .c15:hover {
-     background-color: #EFF4F5;
+     background-color: #EAF3E5;
    }
 
    .c15.rainbow {
@@ -362,9 +362,9 @@ it("renders correctly", () => {
      border-radius: 16px;
      padding: 0 8px;
      border: 2px solid;
-     border-color: #0098A1;
+     border-color: #0E3921;
      box-shadow: none;
-     color: #0098A1;
+     color: #0E3921;
      margin-left: 8px;
    }
 

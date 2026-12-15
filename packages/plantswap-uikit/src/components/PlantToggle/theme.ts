@@ -7,6 +7,6 @@ export const light: PlantToggleTheme = {
 };
 
 export const dark: PlantToggleTheme = {
-  handleBackground: darkColors.backgroundAlt,
+  handleBackground: "#FFF3D6",
   handleShadow: darkColors.textDisabled,
 };
