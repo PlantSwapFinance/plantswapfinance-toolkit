@@ -273,7 +273,7 @@ it("renders correctly", () => {
    }
 
    .c11:hover {
-     background-color: #EFF4F5;
+     background-color: #EAF3E5;
    }
 
    .c11.rainbow {
@@ -308,7 +308,7 @@ it("renders correctly", () => {
    }
 
    .c15:hover {
-     background-color: #EFF4F5;
+     background-color: #EAF3E5;
    }
 
    .c15.rainbow {

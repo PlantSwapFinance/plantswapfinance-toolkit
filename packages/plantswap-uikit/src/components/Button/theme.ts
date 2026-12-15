@@ -24,9 +24,9 @@ export const styleVariants = {
   [variants.SECONDARY]: {
     backgroundColor: "transparent",
     border: "2px solid",
-    borderColor: "primary",
+    borderColor: "primaryText",
     boxShadow: "none",
-    color: "primary",
+    color: "primaryText",
     ":disabled": {
       backgroundColor: "transparent",
     },
@@ -34,7 +34,7 @@ export const styleVariants = {
   [variants.TERTIARY]: {
     backgroundColor: "tertiary",
     boxShadow: "none",
-    color: "primary",
+    color: "primaryText",
   },
   [variants.SUBTLE]: {
     backgroundColor: "textSubtle",
@@ -50,7 +50,7 @@ export const styleVariants = {
   },
   [variants.TEXT]: {
     backgroundColor: "transparent",
-    color: "primary",
+    color: "primaryText",
     boxShadow: "none",
   },
 };

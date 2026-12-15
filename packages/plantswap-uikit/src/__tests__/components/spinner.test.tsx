@@ -19,7 +19,7 @@ it("renders correctly", () => {
      position: absolute;
      inset: 17%;
      border-radius: 50%;
-     background: #eeeaf4;
+     background: #F0F5EB;
      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.08),0 0 0 2px #4D2419;
    }
 

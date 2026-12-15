@@ -1,4 +1,4 @@
-import { darkColors, lightColors } from "../../theme/colors";
+import { lightColors } from "../../theme/colors";
 import type { PlantToggleTheme } from "./types";
 
 export const light: PlantToggleTheme = {
@@ -7,6 +7,6 @@ export const light: PlantToggleTheme = {
 };
 
 export const dark: PlantToggleTheme = {
-  handleBackground: darkColors.backgroundAlt,
+  handleBackground: "#FFF3D6",
   handleShadow: darkColors.textDisabled,
 };

@@ -31,7 +31,7 @@ export const StyledTag = styled.div.withConfig(filterDomProps)<ThemedProps>`
   border-radius: 16px;
   color: #ffffff;
   display: inline-flex;
-  font-weight: 400;
+  font-weight: 600;
   white-space: nowrap;
 
   & > svg {

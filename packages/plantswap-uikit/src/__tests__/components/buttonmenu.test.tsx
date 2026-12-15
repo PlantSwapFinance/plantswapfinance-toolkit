@@ -13,97 +13,97 @@ it("renders correctly", () => {
     </ButtonMenu>,
   );
   expect(asFragment()).toMatchInlineSnapshot(`
-    <DocumentFragment>
-      .c0 {
-      background-color: #EFF4F5;
-      border-radius: 16px;
-      display: inline-flex;
-      border: 1px solid #E9EAEB;
-      width: auto;
-    }
+   <DocumentFragment>
+     .c0 {
+     background-color: #EAF3E5;
+     border-radius: 16px;
+     display: inline-flex;
+     border: 1px solid #E9EAEB;
+     width: auto;
+   }
 
-    .c0>button,
-    .c0>a {
-      margin-left: 2px;
-      flex: auto;
-    }
+   .c0>button,
+   .c0>a {
+     margin-left: 2px;
+     flex: auto;
+   }
 
-    .c0>button+button,
-    .c0>a+a {
-      margin-left: 2px;
-    }
+   .c0>button+button,
+   .c0>a+a {
+     margin-left: 2px;
+   }
 
-    .c0>button,
-    .c0 a {
-      box-shadow: none;
-    }
+   .c0>button,
+   .c0 a {
+     box-shadow: none;
+   }
 
-    .c1 {
-      align-items: center;
-      border: 0;
-      border-radius: 16px;
-      box-shadow: 0px -1px 0px 0px rgba(14, 14, 44, 0.4) inset;
-      cursor: pointer;
-      display: inline-flex;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 600;
-      justify-content: center;
-      letter-spacing: 0.03em;
-      line-height: 1;
-      opacity: 1;
-      outline: 0;
-      transition: background-color 0.2s,opacity 0.2s;
-      height: 48px;
-      padding: 0 24px;
-      background-color: #2B6E37;
-      color: white;
-    }
+   .c1 {
+     align-items: center;
+     border: 0;
+     border-radius: 16px;
+     box-shadow: 0px -1px 0px 0px rgba(14, 14, 44, 0.4) inset;
+     cursor: pointer;
+     display: inline-flex;
+     font-family: inherit;
+     font-size: 16px;
+     font-weight: 600;
+     justify-content: center;
+     letter-spacing: 0.03em;
+     line-height: 1;
+     opacity: 1;
+     outline: 0;
+     transition: background-color 0.2s,opacity 0.2s;
+     height: 48px;
+     padding: 0 24px;
+     background-color: #2B6E37;
+     color: white;
+   }
 
-    .c1:hover:not(:disabled):not(.plant-button--disabled):not(.plant-button--disabled):not(:active) {
-      opacity: 0.65;
-    }
+   .c1:hover:not(:disabled):not(.plant-button--disabled):not(.plant-button--disabled):not(:active) {
+     opacity: 0.65;
+   }
 
-    .c1:active:not(:disabled):not(.plant-button--disabled):not(.plant-button--disabled) {
-      opacity: 0.85;
-      transform: translateY(1px);
-      box-shadow: none;
-    }
+   .c1:active:not(:disabled):not(.plant-button--disabled):not(.plant-button--disabled) {
+     opacity: 0.85;
+     transform: translateY(1px);
+     box-shadow: none;
+   }
 
-    .c1:disabled,
-    .c1.plant-button--disabled {
-      background-color: #E9EAEB;
-      border-color: #E9EAEB;
-      box-shadow: none;
-      color: #BDC2C4;
-      cursor: not-allowed;
-    }
+   .c1:disabled,
+   .c1.plant-button--disabled {
+     background-color: #E9EAEB;
+     border-color: #E9EAEB;
+     box-shadow: none;
+     color: #BDC2C4;
+     cursor: not-allowed;
+   }
 
-    .c2 {
-      background-color: transparent;
-      color: #2B6E37;
-    }
+   .c2 {
+     background-color: transparent;
+     color: #2B6E37;
+   }
 
-    .c2:hover:not(:disabled):not(:active) {
-      background-color: transparent;
-    }
+   .c2:hover:not(:disabled):not(:active) {
+     background-color: transparent;
+   }
 
-    <div
-        class="c0"
-      >
-        <button
-          class="c1"
-          scale="md"
-        >
-          Item 1
-        </button>
-        <button
-          class="c1 c2"
-          scale="md"
-        >
-          Item 2
-        </button>
-      </div>
-    </DocumentFragment>
+   <div
+       class="c0"
+     >
+       <button
+         class="c1"
+         scale="md"
+       >
+         Item 1
+       </button>
+       <button
+         class="c1 c2"
+         scale="md"
+       >
+         Item 2
+       </button>
+     </div>
+   </DocumentFragment>
   `);
 });

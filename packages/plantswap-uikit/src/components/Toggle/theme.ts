@@ -1,4 +1,4 @@
-import { darkColors, lightColors } from "../../theme/colors";
+import { lightColors } from "../../theme/colors";
 import type { ToggleTheme } from "./types";
 
 export const light: ToggleTheme = {
@@ -6,5 +6,5 @@ export const light: ToggleTheme = {
 };
 
 export const dark: ToggleTheme = {
-  handleBackground: darkColors.backgroundAlt,
+  handleBackground: "#FFF3D6",
 };

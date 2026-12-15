@@ -1,4 +1,4 @@
-import { darkColors, lightColors } from "../../theme/colors";
+import { lightColors } from "../../theme/colors";
 import type { RadioTheme } from "./types";
 
 export const light: RadioTheme = {
@@ -6,5 +6,5 @@ export const light: RadioTheme = {
 };
 
 export const dark: RadioTheme = {
-  handleBackground: darkColors.backgroundAlt,
+  handleBackground: "#FFF3D6",
 };

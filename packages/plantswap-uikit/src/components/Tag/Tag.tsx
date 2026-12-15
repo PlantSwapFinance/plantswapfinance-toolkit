@@ -13,7 +13,7 @@ const Tag: React.FC<TagProps> = ({
   outline = false,
   ...props
 }) => (
-  <StyledTag {...props}>
+  <StyledTag variant={variant} scale={scale} outline={outline} {...props}>
     {React.isValidElement(startIcon) &&
       React.cloneElement(startIcon, {
         mr: "0.5em",

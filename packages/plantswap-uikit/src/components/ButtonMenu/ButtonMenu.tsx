@@ -47,7 +47,7 @@ const StyledButtonMenu = styled.div.withConfig(filterDomProps)<StyledButtonMenuP
 
         & > button:disabled {
           background-color: transparent;
-          color: ${variant === variants.PRIMARY ? theme.colors.primary : theme.colors.textSubtle};
+          color: ${variant === variants.PRIMARY ? theme.colors.primaryText : theme.colors.textSubtle};
         }
     `;
     }
