@@ -4,7 +4,7 @@ export const baseColors = {
   failure: "#AC2C2C",
   primary: "#2B6E37",
   primaryBright: "#47B85B",
-  primaryDark: "#0098A1",
+  primaryDark: "#0E3921",
   secondary: "#399349",
   success: "#399349",
   warning: "#FFB237",
@@ -12,7 +12,7 @@ export const baseColors = {
 
 export const additionalColors = {
   binance: "#F0B90B",
-  plantswap: "#3ed2db",
+  plantswap: "#47B85B",
   goose: "#ff9900",
   cafeswap: "#9c2222",
   overlay: "#2B6E37",
@@ -70,7 +70,7 @@ export const darkColors: Colors = {
   invertedContrast: "#204531",
   input: "#3B2D28",
   inputSecondary: "#5A4A42",
-  primaryDark: "#0098A1",
+  primaryDark: "#0E3921",
   tertiary: "#3B2D28",
   text: "#47B85B",
   textDisabled: "#8A7A72",
@@ -85,8 +85,8 @@ export const darkColors: Colors = {
     violet: "linear-gradient(180deg, #6C4999 0%, #6D4DB2 100%)",
     violetAlt: "linear-gradient(180deg, #434575 0%, #66578D 100%)",
     gold: "linear-gradient(180deg, #FFD800 0%, #FDAB32 100%)",
-    newTrees: "linear-gradient(180deg, #0098A1 0%, #204531 100%)",
+    newTrees: "linear-gradient(180deg, #0E3921 0%, #204531 100%)",
     rainforest: "linear-gradient(180deg, #204531 0%, #2D221F 100%)",
-    wildLife: "linear-gradient(180deg, #0098A1 0%, #FDAB32 100%)",
+    wildLife: "linear-gradient(180deg, #399349 0%, #FDAB32 100%)",
   },
 };
