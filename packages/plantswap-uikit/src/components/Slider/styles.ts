@@ -1,102 +1,117 @@
-import type { InputHTMLAttributes } from "react";
 import styled from "styled-components";
 import Text from "../Text/Text";
-import sproutHeadMain from "./svg/sprouthead-main.svg";
-import sproutHeadMax from "./svg/sprouthead-max.svg";
-import sproutButt from "./svg/sproutbutt.svg";
 import filterDomProps from "../../util/filterDomProps";
 
 interface SliderLabelProps {
   progress: string;
 }
 
-interface StyledInputProps extends InputHTMLAttributes<HTMLInputElement> {
+interface StyledInputProps {
+  progress: number;
   isMax: boolean;
 }
 
-interface DisabledProp {
-  disabled?: boolean;
-}
+const THUMB_SIZE = 20;
 
-const getCursorStyle = ({ disabled = false }: DisabledProp) => (disabled ? "not-allowed" : "cursor");
-
-const getBaseThumbStyles = ({ isMax, disabled }: StyledInputProps) => `
+const thumbStyles = `
   -webkit-appearance: none;
-  background-image: url(${isMax ? sproutHeadMax : sproutHeadMain});
-  background-color: transparent;
-  border: 0;
-  cursor: ${getCursorStyle};
-  width: 24px;
-  height: 32px;
-  filter: ${disabled ? "grayscale(100%)" : "none"};
-  transform: translate(-2px, -2px);
-  transition: 200ms transform;
-
-  &:hover {
-    transform: ${disabled ? "scale(1) translate(-2px, -2px)" : "scale(1.1) translate(-3px, -3px)"};
-  }
+  appearance: none;
+  box-sizing: border-box;
+  width: ${THUMB_SIZE}px;
+  height: ${THUMB_SIZE}px;
+  border-radius: 50%;
+  border-width: 3px;
+  border-style: solid;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
 `;
 
 export const SliderLabelContainer = styled.div`
-  bottom: 0;
   position: absolute;
-  left: 14px;
-  width: calc(100% - 30px);
+  bottom: 0;
+  left: ${THUMB_SIZE / 2}px;
+  width: calc(100% - ${THUMB_SIZE}px);
 `;
 
 export const SliderLabel = styled(Text)<SliderLabelProps>`
+  position: absolute;
   bottom: 0;
-  font-size: 12px;
   left: ${({ progress }) => progress};
-  position: absolute;
+  transform: translateX(-50%);
+  min-width: 24px;
+  font-size: 12px;
+  font-weight: 600;
   text-align: center;
-  min-width: 24px; // Slider thumb size
-`;
-
-export const SproutButt = styled.div.withConfig(filterDomProps)<DisabledProp>`
-  background: url(${sproutButt}) no-repeat;
-  height: 32px;
-  filter: ${({ disabled }) => (disabled ? "grayscale(100%)" : "none")};
-  position: absolute;
-  width: 15px;
-`;
-
-export const SproutSlider = styled.div`
-  position: absolute;
-  left: 14px;
-  width: calc(100% - 14px);
+  white-space: nowrap;
 `;
 
 export const StyledInput = styled.input.withConfig(filterDomProps)<StyledInputProps>`
-  cursor: ${getCursorStyle};
-  height: 32px;
-  position: relative;
-
-  ::-webkit-slider-thumb {
-    ${getBaseThumbStyles}
-  }
-
-  ::-moz-range-thumb {
-    ${getBaseThumbStyles}
-  }
-
-  ::-ms-thumb {
-    ${getBaseThumbStyles}
-  }
-`;
-
-export const BarBackground = styled.div.withConfig(filterDomProps)<DisabledProp>`
-  background-color: ${({ theme, disabled }) => theme.colors[disabled ? "textDisabled" : "inputSecondary"]};
-  height: 2px;
-  position: absolute;
-  top: 18px;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
   width: 100%;
-`;
+  height: ${THUMB_SIZE}px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
 
-export const BarProgress = styled.div.withConfig(filterDomProps)<DisabledProp>`
-  background-color: ${({ theme }) => theme.colors.primary};
-  filter: ${({ disabled }) => (disabled ? "grayscale(100%)" : "none")};
-  height: 10px;
-  position: absolute;
-  top: 18px;
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(
+      to right,
+      ${({ theme }) => theme.colors.primary} ${({ progress }) => progress}%,
+      ${({ theme }) => theme.colors.inputSecondary} ${({ progress }) => progress}%
+    );
+  }
+
+  &::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: ${({ theme }) => theme.colors.inputSecondary};
+  }
+
+  &::-moz-range-progress {
+    height: 8px;
+    border-radius: 4px;
+    background: ${({ theme }) => theme.colors.primary};
+  }
+
+  &::-webkit-slider-thumb {
+    ${thumbStyles}
+    margin-top: -6px;
+    background: ${({ theme, isMax }) => (isMax ? theme.colors.success : theme.colors.background)};
+    border-color: ${({ theme }) => theme.colors.primary};
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  &::-moz-range-thumb {
+    ${thumbStyles}
+    background: ${({ theme, isMax }) => (isMax ? theme.colors.success : theme.colors.background)};
+    border-color: ${({ theme }) => theme.colors.primary};
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  &:not(:disabled):hover::-webkit-slider-thumb {
+    transform: scale(1.1);
+  }
+
+  &:not(:disabled):hover::-moz-range-thumb {
+    transform: scale(1.1);
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px ${({ theme }) => theme.colors.primary}40;
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px ${({ theme }) => theme.colors.primary}40;
+  }
 `;

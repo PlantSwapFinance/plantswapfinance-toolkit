@@ -1,93 +1,60 @@
 import React from "react";
 import styled, { keyframes } from "styled-components";
-import PlantIcon from "./PlantIcon";
-import BeeIcon from "./BeeIcon";
-import BeeIcon2 from "./BeeIcon2";
-import SunIcon from "./SunIcon";
 import { SproutIcon } from "../Svg";
 import type { SpinnerProps } from "./types";
 
 const rotate = keyframes`
-  from {
-    transform: rotate(0deg);
-  }
   to {
     transform: rotate(360deg);
   }
 `;
 
-const float = keyframes`
-	0% {
-		transform: translatey(0px);
-	}
-	50% {
-		transform: translatey(40px);
-	}
-	100% {
-		transform: translatey(0px);
-	}
+const pulse = keyframes`
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
 `;
 
-const float2 = keyframes`
-	0% {
-		transform: translatey(0px);
-		transform: translateX(0px);
-	}
-	50% {
-		transform: translatey(20px);
-		transform: translateX(30px);
-	}
-	100% {
-		transform: translatey(0px);
-		transform: translateX(0px);
-	}
-`;
-
-const Container = styled.div`
+const Container = styled.div<{ $size: number }>`
   position: relative;
-  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: ${({ $size }) => $size}px;
+  height: ${({ $size }) => $size}px;
 `;
 
-const RotatingSunIcon = styled(SunIcon)`
+const Ring = styled.div`
   position: absolute;
-  top: 4;
-  left: 0;
-  animation: ${rotate} 2s linear infinite;
-  transform: translate3d(0, 0, 0);
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: max(2px, 6%) solid ${({ theme }) => theme.colors.inputSecondary};
+  border-top-color: ${({ theme }) => theme.colors.primary};
+  animation: ${rotate} 1s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 3s;
+  }
 `;
 
-const FloatingBeeIcon = styled(BeeIcon)`
-  animation: ${float} 6s ease-in-out infinite;
-  transform: translate3d(0, 0, 0);
+const Sprout = styled(SproutIcon)`
+  animation: ${pulse} 1.6s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `;
 
-const FloatingBeeIcon2 = styled(BeeIcon2)`
-  animation: ${float2} 6s ease-in-out infinite;
-  transform: translate3d(20, 4, 0);
-`;
-
-const FixPlantIconLeft = styled(SproutIcon)`
-  position: absolute;
-  left: 8%;
-  bottom: 0%;
-  transform: translate3d(0, 0, 0);
-`;
-
-const FixPlantIconRight = styled(SproutIcon)`
-  position: absolute;
-  right: 3%;
-  bottom: 0px;
-  transform: translate3d(0, 0, 0);
-`;
-
-const Spinner: React.FC<SpinnerProps> = ({ size = 128 }) => (
-  <Container>
-    <RotatingSunIcon width={`${size * 2}px`} />
-    <FloatingBeeIcon width={`${size * 4}px`} />
-    <FloatingBeeIcon2 width={`${size * 4}px`} />
-    <br />
-    <FixPlantIconLeft width={`${size * 1.5}px`} />
-    <FixPlantIconRight width={`${size * 2}px`} />
+const Spinner: React.FC<SpinnerProps> = ({ size = 48 }) => (
+  <Container $size={size} role="status" aria-label="Loading">
+    <Ring />
+    <Sprout width={`${size * 0.5}px`} />
   </Container>
 );
 
