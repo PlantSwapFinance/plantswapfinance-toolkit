@@ -3,47 +3,38 @@ import styled, { css, keyframes } from "styled-components";
 import { SproutIcon } from "../Svg";
 import type { SpinnerProps } from "./types";
 
+const LEAF_COUNT = 10;
+const OUTLINE = "#4D2419";
+
 const spin = keyframes`
   to {
     transform: rotate(360deg);
   }
 `;
 
-const spinReverse = keyframes`
-  to {
-    transform: rotate(-360deg);
-  }
-`;
-
-const glow = keyframes`
+const leafPulse = keyframes`
   0%, 100% {
-    transform: scale(0.85);
-    opacity: 0.35;
+    transform: scale(0.8);
+    opacity: 0.55;
   }
   50% {
-    transform: scale(1.05);
-    opacity: 0.8;
+    transform: scale(1.1);
+    opacity: 1;
   }
 `;
 
-const grow = keyframes`
-  0% {
-    transform: scale(0.55) translateY(8%);
-    opacity: 0;
+const sway = keyframes`
+  0%, 100% {
+    transform: rotate(-5deg) scale(1);
   }
-  45%, 70% {
-    transform: scale(1) translateY(0);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1.06) translateY(-2%);
-    opacity: 0;
+  50% {
+    transform: rotate(5deg) scale(1.05);
   }
 `;
 
 const reducedMotion = css`
   @media (prefers-reduced-motion: reduce) {
-    animation-duration: 6s;
+    animation-duration: 8s;
   }
 `;
 
@@ -56,79 +47,65 @@ const Container = styled.div<{ $size: number }>`
   height: ${({ $size }) => $size}px;
 `;
 
-const Glow = styled.div`
+const Disc = styled.div`
   position: absolute;
-  inset: 18%;
+  inset: 17%;
   border-radius: 50%;
-  background: radial-gradient(circle, ${({ theme }) => theme.colors.success} 0%, transparent 70%);
-  animation: ${glow} 2.4s ease-in-out infinite;
-  ${reducedMotion}
+  background: ${({ theme }) => theme.colors.input};
+  box-shadow:
+    inset 0 -4px 0 rgba(0, 0, 0, 0.08),
+    0 0 0 2px ${({ theme }) => (theme.isDark ? theme.colors.primary : OUTLINE)};
 `;
 
-const Track = styled.div<{ $inset: string }>`
-  position: absolute;
-  inset: ${({ $inset }) => $inset};
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 max(1px, 3%) ${({ theme }) => theme.colors.inputSecondary};
-  opacity: 0.6;
-`;
-
-const arcMask = "radial-gradient(farthest-side, transparent calc(100% - max(2px, 7%)), #000 calc(100% - max(2px, 7%)))";
-
-const Orbit = styled.div<{ $inset: string; $reverse?: boolean; $duration: string }>`
-  position: absolute;
-  inset: ${({ $inset }) => $inset};
-  animation: ${({ $reverse }) => ($reverse ? spinReverse : spin)} ${({ $duration }) => $duration} linear infinite;
-  ${reducedMotion}
-`;
-
-const Arc = styled.div<{ $from: string; $to: string; $span: number }>`
+const Wreath = styled.svg`
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent ${({ $span }) => 360 - $span}deg,
-    ${({ $from }) => $from} ${({ $span }) => 360 - $span * 0.35}deg,
-    ${({ $to }) => $to} 360deg
-  );
-  -webkit-mask: ${arcMask};
-  mask: ${arcMask};
-`;
-
-const Head = styled.div<{ $color: string }>`
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: max(4px, 9%);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: ${({ $color }) => $color};
-  box-shadow: 0 0 8px 1px ${({ $color }) => $color};
-  transform: translate(-50%, 0);
-`;
-
-const Sprout = styled(SproutIcon)`
-  position: relative;
-  transform-origin: 50% 100%;
-  animation: ${grow} 2.4s ease-in-out infinite;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: ${spin} 4.5s linear infinite;
   ${reducedMotion}
 `;
 
-const Spinner: React.FC<SpinnerProps> = ({ size = 56 }) => (
+const Leaf = styled.g`
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ${leafPulse} 1.6s ease-in-out infinite;
+  ${reducedMotion}
+`;
+
+const Plant = styled.div`
+  position: relative;
+  display: flex;
+  transform-origin: 50% 100%;
+  animation: ${sway} 2.2s ease-in-out infinite;
+  ${reducedMotion}
+`;
+
+const leaves = Array.from({ length: LEAF_COUNT }, (_, i) => i);
+
+const Spinner: React.FC<SpinnerProps> = ({ size = 112 }) => (
   <Container $size={size} role="status" aria-label="Loading">
-    <Glow />
-    <Track $inset="0" />
-    <Track $inset="16%" />
-    <Orbit $inset="0" $duration="1.5s">
-      <Arc $from="rgba(57, 147, 73, 0.3)" $to="#47B85B" $span={250} />
-      <Head $color="#47B85B" />
-    </Orbit>
-    <Orbit $inset="16%" $duration="2.2s" $reverse>
-      <Arc $from="rgba(255, 203, 92, 0.25)" $to="#FFCB5C" $span={120} />
-      <Head $color="#FFCB5C" />
-    </Orbit>
-    <Sprout width={`${size * 0.34}px`} />
+    <Disc />
+    <Wreath viewBox="-50 -50 100 100" aria-hidden="true">
+      {leaves.map((i) => (
+        <g key={i} transform={`rotate(${(360 / LEAF_COUNT) * i}) translate(0 -43)`}>
+          <Leaf style={{ animationDelay: `${(-1.6 / LEAF_COUNT) * i}s` }}>
+            <path
+              d="M0 -7 C6 -3 6 4 0 8 C-6 4 -6 -3 0 -7Z"
+              fill={i % 2 ? "#399349" : "#47B85B"}
+              stroke={OUTLINE}
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <path d="M0 -4 V6" stroke={OUTLINE} strokeWidth="1" strokeLinecap="round" opacity="0.6" />
+          </Leaf>
+        </g>
+      ))}
+    </Wreath>
+    <Plant>
+      <SproutIcon width={`${size * 0.42}px`} />
+    </Plant>
   </Container>
 );
 
