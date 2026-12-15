@@ -8,7 +8,7 @@ export const variants = {
   TEXTDISABLED: "textDisabled",
   TEXTSUBTLE: "textSubtle",
   BINANCE: "binance",
-  PLANTSWAP: "pancakeswap",
+  PLANTSWAP: "plantswap",
   APESWAP: "Apeswap",
   GOOSE: "goose",
   CAFESWAP: "cafeswap",
