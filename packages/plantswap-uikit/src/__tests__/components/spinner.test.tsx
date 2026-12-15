@@ -11,51 +11,156 @@ it("renders correctly", () => {
      display: inline-flex;
      align-items: center;
      justify-content: center;
-     width: 48px;
-     height: 48px;
+     width: 56px;
+     height: 56px;
    }
 
    .c1 {
      position: absolute;
-     inset: 0;
-     box-sizing: border-box;
+     inset: 18%;
      border-radius: 50%;
-     border: max(2px, 6%) solid #d7caec;
-     border-top-color: #2B6E37;
-     animation: k0 1s linear infinite;
+     background: radial-gradient(circle, #399349 0%, transparent 70%);
+     animation: k0 2.4s ease-in-out infinite;
    }
 
    .c2 {
-     animation: k1 1.6s ease-in-out infinite;
+     position: absolute;
+     inset: 0;
+     border-radius: 50%;
+     box-shadow: inset 0 0 0 max(1px, 3%) #d7caec;
+     opacity: 0.6;
+   }
+
+   .c3 {
+     position: absolute;
+     inset: 16%;
+     border-radius: 50%;
+     box-shadow: inset 0 0 0 max(1px, 3%) #d7caec;
+     opacity: 0.6;
+   }
+
+   .c4 {
+     position: absolute;
+     inset: 0;
+     animation: k1 1.5s linear infinite;
+   }
+
+   .c7 {
+     position: absolute;
+     inset: 16%;
+     animation: k2 2.2s linear infinite;
+   }
+
+   .c5 {
+     position: absolute;
+     inset: 0;
+     border-radius: 50%;
+     background: conic-gradient(     from 0deg,     transparent 110deg,     rgba(57, 147, 73, 0.3) 272.5deg,     #47B85B 360deg   );
+     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - max(2px, 7%)), #000 calc(100% - max(2px, 7%)));
+     mask: radial-gradient(farthest-side, transparent calc(100% - max(2px, 7%)), #000 calc(100% - max(2px, 7%)));
+   }
+
+   .c8 {
+     position: absolute;
+     inset: 0;
+     border-radius: 50%;
+     background: conic-gradient(     from 0deg,     transparent 240deg,     rgba(255, 203, 92, 0.25) 318deg,     #FFCB5C 360deg   );
+     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - max(2px, 7%)), #000 calc(100% - max(2px, 7%)));
+     mask: radial-gradient(farthest-side, transparent calc(100% - max(2px, 7%)), #000 calc(100% - max(2px, 7%)));
+   }
+
+   .c6 {
+     position: absolute;
+     top: 0;
+     left: 50%;
+     width: max(4px, 9%);
+     aspect-ratio: 1;
+     border-radius: 50%;
+     background: #47B85B;
+     box-shadow: 0 0 8px 1px #47B85B;
+     transform: translate(-50%, 0);
+   }
+
+   .c9 {
+     position: absolute;
+     top: 0;
+     left: 50%;
+     width: max(4px, 9%);
+     aspect-ratio: 1;
+     border-radius: 50%;
+     background: #FFCB5C;
+     box-shadow: 0 0 8px 1px #FFCB5C;
+     transform: translate(-50%, 0);
+   }
+
+   .c10 {
+     position: relative;
+     transform-origin: 50% 100%;
+     animation: k3 2.4s ease-in-out infinite;
    }
 
    @media (prefers-reduced-motion: reduce) {
      .c1 {
-       animation-duration: 3s;
+       animation-duration: 6s;
      }
    }
 
    @media (prefers-reduced-motion: reduce) {
-     .c2 {
-       animation: none;
+     .c4 {
+       animation-duration: 6s;
      }
    }
 
-   @keyframes k0 {
+   @media (prefers-reduced-motion: reduce) {
+     .c7 {
+       animation-duration: 6s;
+     }
+   }
+
+   @media (prefers-reduced-motion: reduce) {
+     .c10 {
+       animation-duration: 6s;
+     }
+   }
+
+   @keyframes k1 {
      to {
        transform: rotate(360deg);
      }
    }
 
-   @keyframes k1 {
+   @keyframes k2 {
+     to {
+       transform: rotate(-360deg);
+     }
+   }
+
+   @keyframes k0 {
      0%, 100% {
-       transform: scale(0.9);
-       opacity: 0.8;
+       transform: scale(0.85);
+       opacity: 0.35;
      }
 
      50% {
-       transform: scale(1);
+       transform: scale(1.05);
+       opacity: 0.8;
+     }
+   }
+
+   @keyframes k3 {
+     0% {
+       transform: scale(0.55) translateY(8%);
+       opacity: 0;
+     }
+
+     45%, 70% {
+       transform: scale(1) translateY(0);
        opacity: 1;
+     }
+
+     100% {
+       transform: scale(1.06) translateY(-2%);
+       opacity: 0;
      }
    }
 
@@ -67,10 +172,36 @@ it("renders correctly", () => {
        <div
          class="c1"
        />
-       <svg
+       <div
          class="c2"
+       />
+       <div
+         class="c3"
+       />
+       <div
+         class="c4"
+       >
+         <div
+           class="c5"
+         />
+         <div
+           class="c6"
+         />
+       </div>
+       <div
+         class="c7"
+       >
+         <div
+           class="c8"
+         />
+         <div
+           class="c9"
+         />
+       </div>
+       <svg
+         class="c10"
          viewBox="0 0 512 512"
-         width="24px"
+         width="19.040000000000003px"
        >
          <path
            d="M288.045 319.301s-27.017-178.616 182.067-178.616c0 0-1.175 86.102-46.985 130.87-45.811 44.769-135.082 47.746-135.082 47.746z"
