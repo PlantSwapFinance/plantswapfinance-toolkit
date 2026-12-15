@@ -1,4 +1,4 @@
-import { lightColors } from "../../theme/colors";
+import { darkColors, lightColors } from "../../theme/colors";
 import type { PlantToggleTheme } from "./types";
 
 export const light: PlantToggleTheme = {
