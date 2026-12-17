@@ -32,3 +32,28 @@ it("renders correctly", () => {
    </DocumentFragment>
   `);
 });
+
+// Tag used to drop variant, scale and outline on the way to StyledTag, which left every
+// tag with white text on a transparent background. Each prop is pinned to the styles it
+// is meant to produce so the regression cannot come back unnoticed.
+it("applies the variant background color", () => {
+  const { container } = renderWithTheme(<Tag variant="failure">Core</Tag>);
+  expect(container.firstChild).toHaveStyleRule("background-color", "#AC2C2C");
+});
+
+it("applies the scale styles", () => {
+  const { container } = renderWithTheme(<Tag scale="sm">Core</Tag>);
+  expect(container.firstChild).toHaveStyleRule("height", "24px");
+  expect(container.firstChild).toHaveStyleRule("font-size", "12px");
+});
+
+it("applies the outline styles", () => {
+  const { container } = renderWithTheme(
+    <Tag variant="success" outline>
+      Core
+    </Tag>,
+  );
+  expect(container.firstChild).toHaveStyleRule("background", "transparent");
+  expect(container.firstChild).toHaveStyleRule("border", "2px solid #399349");
+  expect(container.firstChild).toHaveStyleRule("color", "#399349");
+});
