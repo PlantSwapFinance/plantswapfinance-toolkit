@@ -82,7 +82,7 @@
     "lerna": "^10.0.0",
     "prettier": "^3.0.0",
     "react-is": "^19.0.0",
-    "rollup": "^4.0.0",
+    "rollup": "^5.0.0",
     "storybook": "^11.0.0",
     "tslib": "^2.0.3",
     "typescript": "^7.0.0",
