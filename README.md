@@ -1,13 +1,13 @@
 # 🌱 PlantSwap Toolkit
 
-PlantSwap UIkit is a set of React components and hooks used to build pages on PlantSwap's apps. It also contains a theme file for dark and light mode.
+The React UI components of [PlantSwap](https://plantswap.finance), a DeFi app on BNB Smart Chain. `@plantswap/uikit` holds the components, hooks, and light and dark themes used by the [web app](https://github.com/PlantSwapFinance/plantswap-app).
 
 This repository is a monorepo manage with [yarn workspaces](https://classic.yarnpkg.com/en/docs/workspaces/) and [Lerna](https://lerna.js.org/). 
 
 ## Packages
 
-- [@plantswap/uikit](https://github.com/plantswapfinance/plantswapfinance-toolkit/tree/master/packages/plantswap-uikit) : React components used to build the PlantSwap UI
-- [@plantswap-libs/eslint-config-plantswap](https://github.com/plantswapfinance/plantswapfinance-toolkit/tree/master/packages/eslint-config-plantswap) : An ESLint config for PlantSwap, with Typescript and Prettier support
+- [@plantswap/uikit](https://github.com/plantswapfinance/plantswapfinance-toolkit/tree/main/packages/plantswap-uikit) : React components used to build the PlantSwap UI
+- [@plantswap-libs/eslint-config-plantswap](https://github.com/plantswapfinance/plantswapfinance-toolkit/tree/main/packages/eslint-config-plantswap) : An ESLint config for PlantSwap, with Typescript and Prettier support
 
 ## How to use
 
