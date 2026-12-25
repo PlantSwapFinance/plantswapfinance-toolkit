@@ -2,7 +2,7 @@
 
 [![Version](https://img.shields.io/npm/v/@plantswap/uikit)](https://www.npmjs.com/package/@plantswap/uikit) [![Size](https://img.shields.io/bundlephobia/min/@plantswap/uikit)](https://www.npmjs.com/package/@plantswap/uikit)
 
-PlantSwap UIkit is a set of React components and hooks used to build pages on Plantswap's apps. It also contains a theme file for dark and light mode.
+PlantSwap UIkit is a set of React components and hooks used to build [PlantSwap](https://plantswap.finance), a DeFi app on BNB Smart Chain. It also contains a theme file for dark and light mode.
 
 ## Install
 

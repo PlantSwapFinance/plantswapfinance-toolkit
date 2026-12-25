@@ -1,14 +1,24 @@
 {
   "name": "@plantswap/uikit",
   "version": "1.3.1",
-  "description": "Set of UI components for plantswap projects",
+  "description": "React components, hooks, and light and dark themes of PlantSwap, a DeFi app on BNB Smart Chain",
+  "keywords": [
+    "plantswap",
+    "react",
+    "uikit",
+    "components",
+    "styled-components",
+    "defi",
+    "bnb-smart-chain"
+  ],
+  "homepage": "https://plantswap.finance",
   "main": "dist/index.cjs.js",
   "module": "dist/index.esm.js",
   "types": "dist/index.d.ts",
   "files": [
     "dist"
   ],
-  "repository": "https://github.com/plantswapfinance/plantswapfinance-toolkit/tree/master/packages/plantswap-uikit",
+  "repository": "https://github.com/plantswapfinance/plantswapfinance-toolkit/tree/main/packages/plantswap-uikit",
   "license": "MIT",
   "engines": {
     "node": ">=18"
