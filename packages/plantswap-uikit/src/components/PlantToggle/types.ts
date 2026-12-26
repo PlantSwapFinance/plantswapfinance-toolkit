@@ -1,16 +1,13 @@
 import type { InputHTMLAttributes } from "react";
+import type { Scales } from "../../types/scales";
+
+export { scales } from "../../types/scales";
+export type { Scales } from "../../types/scales";
 
 export type PlantToggleTheme = {
   handleBackground: string;
   handleShadow: string;
 };
-
-export const scales = {
-  SM: "sm",
-  MD: "md",
-} as const;
-
-export type Scales = (typeof scales)[keyof typeof scales];
 
 export interface PlantToggleProps extends InputHTMLAttributes<HTMLInputElement> {
   scale?: Scales;

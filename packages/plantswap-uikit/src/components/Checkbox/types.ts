@@ -1,9 +1,7 @@
-export const scales = {
-  SM: "sm",
-  MD: "md",
-} as const;
+import type { Scales } from "../../types/scales";
 
-export type Scales = (typeof scales)[keyof typeof scales];
+export { scales } from "../../types/scales";
+export type { Scales } from "../../types/scales";
 
 export interface CheckboxProps {
   scale?: Scales;

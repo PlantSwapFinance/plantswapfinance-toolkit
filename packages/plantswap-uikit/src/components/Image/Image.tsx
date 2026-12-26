@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import styled from "styled-components";
-import observerOptions from "./options";
+import styled, { css } from "styled-components";
+import onFirstVisible from "./onFirstVisible";
 import Wrapper from "./Wrapper";
 import type { ImageProps } from "./types";
 
-const StyledImage = styled.img`
+const fillWrapper = css`
   height: 100%;
   left: 0;
   position: absolute;
@@ -12,12 +12,12 @@ const StyledImage = styled.img`
   width: 100%;
 `;
 
+const StyledImage = styled.img`
+  ${fillWrapper}
+`;
+
 const Placeholder = styled.div`
-  height: 100%;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: 100%;
+  ${fillWrapper}
 `;
 
 const Image: React.FC<ImageProps> = ({ src, alt, width, height, ...props }) => {
@@ -25,26 +25,9 @@ const Image: React.FC<ImageProps> = ({ src, alt, width, height, ...props }) => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    let observer: IntersectionObserver;
+    if (!imgRef.current) return undefined;
 
-    if (imgRef.current) {
-      observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          const { isIntersecting } = entry;
-          if (isIntersecting) {
-            setIsLoaded(true);
-            observer.disconnect();
-          }
-        });
-      }, observerOptions);
-      observer.observe(imgRef.current);
-    }
-
-    return () => {
-      if (observer) {
-        observer.disconnect();
-      }
-    };
+    return onFirstVisible(imgRef.current, () => setIsLoaded(true));
   }, [src]);
 
   return (

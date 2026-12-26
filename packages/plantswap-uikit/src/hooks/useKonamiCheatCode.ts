@@ -1,37 +1,26 @@
 import { useEffect } from "react";
+import useLatest from "./useLatest";
+
+const PATTERN = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight"];
 
 const useKonamiCheatCode = (matchedCodeHandler: () => void): void => {
+  const latestHandler = useLatest(matchedCodeHandler);
+
   useEffect(() => {
-    const pattern = [
-      "ArrowUp",
-      "ArrowUp",
-      "ArrowDown",
-      "ArrowDown",
-      "ArrowLeft",
-      "ArrowRight",
-      "ArrowLeft",
-      "ArrowRight",
-    ];
+    let lastKeys: string[] = [];
 
-    let currentIndex = 0;
+    const onKeyUpHandler = ({ key }: KeyboardEvent) => {
+      lastKeys = [...lastKeys, key].slice(-PATTERN.length);
 
-    const onKeyUpHandler = (event: KeyboardEvent) => {
-      const { key } = event;
-      // is key in correct order otherwise reset
-      if (key !== pattern[currentIndex]) {
-        currentIndex = 0;
-        return;
-      }
-      currentIndex += 1;
-      if (pattern.length === currentIndex) {
-        currentIndex = 0;
-        matchedCodeHandler();
+      if (PATTERN.every((patternKey, index) => patternKey === lastKeys[index])) {
+        lastKeys = [];
+        latestHandler.current();
       }
     };
 
     document.addEventListener("keyup", onKeyUpHandler);
     return () => document.removeEventListener("keyup", onKeyUpHandler);
-  }, [matchedCodeHandler]);
+  }, [latestHandler]);
 };
 
 export default useKonamiCheatCode;

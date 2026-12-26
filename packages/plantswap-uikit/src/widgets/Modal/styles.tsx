@@ -33,7 +33,7 @@ export const ModalCloseButton: React.FC<{ onDismiss: ModalProps["onDismiss"] }> 
 );
 
 export const ModalBackButton: React.FC<{ onBack: ModalProps["onBack"] }> = ({ onBack }) => (
-  <IconButton variant="text" onClick={onBack} area-label="go back" mr="8px">
+  <IconButton variant="text" onClick={onBack} aria-label="Go back" mr="8px">
     <ArrowBackIcon color="primary" />
   </IconButton>
 );

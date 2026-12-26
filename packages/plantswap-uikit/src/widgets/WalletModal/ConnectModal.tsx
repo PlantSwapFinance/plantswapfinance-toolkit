@@ -55,7 +55,7 @@ const ConnectModal: React.FC<Props> = ({ login, onDismiss = () => null, displayC
   const displayListConfig = showMore ? sortedConfig : sortedConfig.slice(0, displayCount);
 
   return (
-    <ModalContainer minWidth="320px">
+    <ModalContainer role="dialog" aria-modal aria-label="Connect Wallet" minWidth="320px">
       <ModalHeader background={getThemeValue("colors.gradients.bubblegum")(theme) as string}>
         <ModalTitle>
           <Heading>Connect Wallet</Heading>

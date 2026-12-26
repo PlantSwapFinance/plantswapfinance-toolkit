@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import styled from "styled-components";
-import observerOptions from "./options";
+import onFirstVisible from "./onFirstVisible";
 import Wrapper from "./Wrapper";
 import type { ImageProps } from "./types";
 
@@ -13,27 +13,13 @@ const BackgroundImage: React.FC<ImageProps> = ({ src, width, height, ...props })
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let observer: IntersectionObserver;
+    const div = ref.current;
 
-    if (ref.current) {
-      const div = ref.current;
+    if (!div) return undefined;
 
-      observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          const { isIntersecting } = entry;
-          if (isIntersecting) {
-            div.style.backgroundImage = `url("${src}")`;
-            observer.disconnect();
-          }
-        });
-      }, observerOptions);
-      observer.observe(div);
-    }
-    return () => {
-      if (observer) {
-        observer.disconnect();
-      }
-    };
+    return onFirstVisible(div, () => {
+      div.style.backgroundImage = `url("${src}")`;
+    });
   }, [src]);
 
   return <StyledBackgroundImage ref={ref} width={width} height={height} {...props} />;

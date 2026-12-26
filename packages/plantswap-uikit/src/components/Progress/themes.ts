@@ -17,5 +17,3 @@ export const styleScales = {
     height: "8px",
   },
 };
-
-export default styleVariants;

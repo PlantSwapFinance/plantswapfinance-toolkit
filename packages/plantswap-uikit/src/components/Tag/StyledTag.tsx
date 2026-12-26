@@ -26,7 +26,7 @@ const getOutlineStyles = ({ outline, theme, variant: variantKey = variants.PRIMA
   return "";
 };
 
-export const StyledTag = styled.div.withConfig(filterDomProps)<ThemedProps>`
+const StyledTag = styled.div.withConfig(filterDomProps)<ThemedProps>`
   align-items: center;
   border-radius: 16px;
   color: #ffffff;
@@ -50,4 +50,4 @@ export const StyledTag = styled.div.withConfig(filterDomProps)<ThemedProps>`
   ${getOutlineStyles}
 `;
 
-export default null;
+export default StyledTag;
