@@ -1,5 +1,6 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import debounce from "lodash/debounce";
+import useLatest from "./useLatest";
 
 type ParticleOptions = {
   size?: number;
@@ -69,75 +70,67 @@ type Options = {
   particleOptions?: ParticleOptions;
 };
 
-const defaultOptions = {
-  numberOfParticles: 30,
-  debounceDuration: 200,
-  particleOptions: {},
-};
-
 /**
  * @see https://css-tricks.com/playing-with-particles-using-the-web-animations-api/
  */
 const useParticleBurst = (options: Options): { initialize: () => void; teardown: () => void } => {
-  const { selector, numberOfParticles, debounceDuration, imgSrc, disableWhen, particleOptions } = {
-    ...defaultOptions,
-    ...options,
-  };
+  const { selector, debounceDuration = 200 } = options;
+  const latestOptions = useLatest(options);
+  const targets = useRef(new Set<EventTarget>());
 
-  const makeListener = useCallback(
+  const burst = useMemo(
     () =>
       debounce(
-        (event: MouseEvent) => {
-          const isDisabled = disableWhen && disableWhen();
+        (x: number, y: number) => {
+          const { imgSrc, numberOfParticles = 30, disableWhen, particleOptions } = latestOptions.current;
 
-          if (!isDisabled) {
-            const node = event.currentTarget as HTMLElement;
+          if (disableWhen?.()) return;
 
-            if (event.clientX === 0 && event.clientY === 0) {
-              const { left, width, top, height } = node.getBoundingClientRect();
-              const x = left + width / 2;
-              const y = top + height / 2;
-
-              for (let i = 0; i < numberOfParticles; i += 1) {
-                createParticle(x, y, imgSrc, particleOptions);
-              }
-            } else {
-              for (let i = 0; i < numberOfParticles; i += 1) {
-                createParticle(event.clientX, event.clientY + window.scrollY, imgSrc, particleOptions);
-              }
-            }
+          for (let i = 0; i < numberOfParticles; i += 1) {
+            createParticle(x, y, imgSrc, particleOptions);
           }
         },
         debounceDuration,
         { leading: true },
       ),
-    [debounceDuration, numberOfParticles, imgSrc, disableWhen, particleOptions],
+    [debounceDuration, latestOptions],
   );
-  const listener = makeListener();
+
+  // The event is read before the debounce, because its currentTarget is gone afterwards
+  const listener = useCallback(
+    (event: Event) => {
+      const { clientX, clientY, currentTarget, target } = event as MouseEvent;
+      const element = currentTarget instanceof Element ? currentTarget : target;
+
+      // Clicks made with the keyboard have no position, so burst from the middle of the element
+      if (clientX === 0 && clientY === 0 && element instanceof Element) {
+        const { left, width, top, height } = element.getBoundingClientRect();
+        burst(left + width / 2, top + height / 2);
+      } else {
+        burst(clientX, clientY);
+      }
+    },
+    [burst],
+  );
 
   const initialize = useCallback(() => {
-    if (selector) {
-      document.querySelectorAll<HTMLElement>(selector).forEach((element) => {
-        element.addEventListener("click", listener);
-      });
-    } else {
-      document.addEventListener("click", listener);
-    }
+    const elements = selector ? Array.from(document.querySelectorAll(selector)) : [document];
+
+    elements.forEach((element) => {
+      element.addEventListener("click", listener);
+      targets.current.add(element);
+    });
   }, [selector, listener]);
 
   const teardown = useCallback(() => {
-    if (selector) {
-      document.querySelectorAll<HTMLElement>(selector).forEach((element) => {
-        element.removeEventListener("click", listener);
-      });
-    } else {
-      document.removeEventListener("click", listener);
-    }
-  }, [selector, listener]);
+    targets.current.forEach((element) => element.removeEventListener("click", listener));
+    targets.current.clear();
+    burst.cancel();
+  }, [listener, burst]);
 
   useEffect(() => {
     initialize();
-    return () => teardown();
+    return teardown;
   }, [initialize, teardown]);
 
   return { initialize, teardown };
