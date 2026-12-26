@@ -6,7 +6,7 @@ const getParticles = () => document.querySelectorAll("particle").length;
 
 describe("useParticleBurst", () => {
   let button: HTMLButtonElement;
-  const animate = jest.fn((_frames: Keyframe[]) => ({}));
+  const animate = jest.fn<object, [Keyframe[]]>(() => ({}));
 
   beforeEach(() => {
     jest.useFakeTimers();

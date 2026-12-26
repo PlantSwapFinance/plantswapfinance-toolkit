@@ -2,7 +2,7 @@ import React from "react";
 import type { SpaceProps } from "styled-system";
 import type { TagProps } from "./types";
 import { scales } from "./types";
-import { StyledTag } from "./StyledTag";
+import StyledTag from "./StyledTag";
 
 const Tag: React.FC<TagProps> = ({
   startIcon,
