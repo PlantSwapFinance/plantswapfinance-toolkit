@@ -49,5 +49,3 @@ export const StyledTag = styled.div.withConfig(filterDomProps)<ThemedProps>`
 
   ${getOutlineStyles}
 `;
-
-export default null;
