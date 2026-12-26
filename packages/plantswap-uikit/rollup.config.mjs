@@ -51,7 +51,9 @@ export default {
     warn(warning);
   },
   output: [
-    { file: pkg.main, format: "cjs" },
+    // `auto` reads `.default` from dependencies published as transpiled ES modules,
+    // such as styled-components. Without it `styled.div` is undefined.
+    { file: pkg.main, format: "cjs", interop: "auto" },
     { file: pkg.module, format: "es" },
   ],
   plugins: [
