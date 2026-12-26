@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { usePopper } from "react-popper";
 import type { Placement, Padding } from "@popperjs/core";
+import getPortalRoot from "../../util/getPortalRoot";
 import { SubMenuContainer, ClickableElementContainer } from "./styles";
 
 export interface SubMenuProps {
@@ -13,8 +14,6 @@ export interface SubMenuProps {
   };
   children?: React.ReactNode;
 }
-
-const portalRoot = document.getElementById("portal-root");
 
 const SubMenu: React.FC<SubMenuProps> = ({ component, options, children }) => {
   const [targetElement, setTargetElement] = useState<HTMLElement | null>(null);
@@ -60,6 +59,7 @@ const SubMenu: React.FC<SubMenuProps> = ({ component, options, children }) => {
     </SubMenuContainer>
   );
 
+  const portalRoot = getPortalRoot();
   const renderMenu = portalRoot ? createPortal(menu, portalRoot) : menu;
 
   return (

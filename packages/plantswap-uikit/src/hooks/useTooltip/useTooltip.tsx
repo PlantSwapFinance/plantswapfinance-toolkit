@@ -4,6 +4,8 @@ import { usePopper } from "react-popper";
 import type { DefaultTheme } from "styled-components";
 import { ThemeProvider } from "styled-components";
 import { light, dark } from "../../theme";
+import addListeners from "../../util/addListeners";
+import getPortalRoot from "../../util/getPortalRoot";
 import isTouchDevice from "../../util/isTouchDevice";
 import { StyledTooltip, Arrow } from "./StyledTooltip";
 import type { TooltipOptions, TooltipRefs } from "./types";
@@ -14,8 +16,6 @@ const invertTheme = (currentTheme?: DefaultTheme) => {
   }
   return dark;
 };
-
-const portalRoot = document.getElementById("portal-root");
 
 const useTooltip = (content: React.ReactNode, options: TooltipOptions): TooltipRefs => {
   const {
@@ -35,12 +35,6 @@ const useTooltip = (content: React.ReactNode, options: TooltipOptions): TooltipR
 
   const hideTooltip = useCallback(
     (e: Event) => {
-      const hide = () => {
-        e.stopPropagation();
-        e.preventDefault();
-        setVisible(false);
-      };
-
       if (trigger === "hover") {
         if (hideTimeout.current) {
           window.clearTimeout(hideTimeout.current);
@@ -51,12 +45,12 @@ const useTooltip = (content: React.ReactNode, options: TooltipOptions): TooltipR
         if (!isHoveringOverTooltip.current) {
           hideTimeout.current = window.setTimeout(() => {
             if (!isHoveringOverTooltip.current) {
-              hide();
+              setVisible(false);
             }
           }, 100);
         }
       } else {
-        hide();
+        setVisible(false);
       }
     },
     [tooltipElement, trigger],
@@ -81,53 +75,31 @@ const useTooltip = (content: React.ReactNode, options: TooltipOptions): TooltipR
     [tooltipElement, targetElement, trigger],
   );
 
-  const toggleTooltip = useCallback(
-    (e: Event) => {
-      e.stopPropagation();
-      setVisible(!visible);
-    },
-    [visible],
-  );
+  const toggleTooltip = useCallback((e: Event) => {
+    e.stopPropagation();
+    setVisible((prevVisible) => !prevVisible);
+  }, []);
 
-  // Trigger = hover
+  useEffect(() => () => window.clearTimeout(hideTimeout.current), []);
+
   useEffect(() => {
-    if (targetElement === null || trigger !== "hover") return undefined;
-
-    if (isTouchDevice()) {
-      targetElement.addEventListener("touchstart", showTooltip);
-      targetElement.addEventListener("touchend", hideTooltip);
-    } else {
-      targetElement.addEventListener("mouseenter", showTooltip);
-      targetElement.addEventListener("mouseleave", hideTooltip);
+    if (trigger === "click") {
+      return addListeners(targetElement, { click: toggleTooltip });
     }
-    return () => {
-      targetElement.removeEventListener("touchstart", showTooltip);
-      targetElement.removeEventListener("touchend", hideTooltip);
-      targetElement.removeEventListener("mouseenter", showTooltip);
-      targetElement.removeEventListener("mouseleave", showTooltip);
-    };
-  }, [trigger, targetElement, hideTooltip, showTooltip]);
+    if (trigger === "focus") {
+      return addListeners(targetElement, { focus: showTooltip, blur: hideTooltip });
+    }
+    return isTouchDevice()
+      ? addListeners(targetElement, { touchstart: showTooltip, touchend: hideTooltip })
+      : addListeners(targetElement, { mouseenter: showTooltip, mouseleave: hideTooltip });
+  }, [trigger, targetElement, toggleTooltip, showTooltip, hideTooltip]);
 
   // Keep tooltip open when cursor moves from the targetElement to the tooltip
   useEffect(() => {
-    if (tooltipElement === null || trigger !== "hover") return undefined;
+    if (trigger !== "hover") return undefined;
 
-    tooltipElement.addEventListener("mouseenter", showTooltip);
-    tooltipElement.addEventListener("mouseleave", hideTooltip);
-    return () => {
-      tooltipElement.removeEventListener("mouseenter", showTooltip);
-      tooltipElement.removeEventListener("mouseleave", hideTooltip);
-    };
+    return addListeners(tooltipElement, { mouseenter: showTooltip, mouseleave: hideTooltip });
   }, [trigger, tooltipElement, hideTooltip, showTooltip]);
-
-  // Trigger = click
-  useEffect(() => {
-    if (targetElement === null || trigger !== "click") return undefined;
-
-    targetElement.addEventListener("click", toggleTooltip);
-
-    return () => targetElement.removeEventListener("click", toggleTooltip);
-  }, [trigger, targetElement, visible, toggleTooltip]);
 
   // Handle click outside
   useEffect(() => {
@@ -149,18 +121,6 @@ const useTooltip = (content: React.ReactNode, options: TooltipOptions): TooltipR
 
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [trigger, targetElement, tooltipElement]);
-
-  // Trigger = focus
-  useEffect(() => {
-    if (targetElement === null || trigger !== "focus") return undefined;
-
-    targetElement.addEventListener("focus", showTooltip);
-    targetElement.addEventListener("blur", hideTooltip);
-    return () => {
-      targetElement.removeEventListener("focus", showTooltip);
-      targetElement.removeEventListener("blur", hideTooltip);
-    };
-  }, [trigger, targetElement, showTooltip, hideTooltip]);
 
   // On small screens Popper.js tries to squeeze the tooltip to available space without overflowing beyound the edge
   // of the screen. While it works fine when the element is in the middle of the screen it does not handle well the
@@ -191,11 +151,11 @@ const useTooltip = (content: React.ReactNode, options: TooltipOptions): TooltipR
     </StyledTooltip>
   );
 
-  const tooltipInPortal = portalRoot ? createPortal(tooltip, portalRoot) : null;
+  const portalRoot = getPortalRoot();
 
   return {
     targetRef: setTargetElement,
-    tooltip: tooltipInPortal ?? tooltip,
+    tooltip: portalRoot ? createPortal(tooltip, portalRoot) : tooltip,
     tooltipVisible: visible,
   };
 };
