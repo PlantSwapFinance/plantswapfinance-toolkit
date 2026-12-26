@@ -1,14 +1,12 @@
+import type { Scales } from "../../types/scales";
+
+export { scales } from "../../types/scales";
+export type Scale = Scales;
+
 export const variants = {
   ROUND: "round",
   FLAT: "flat",
 } as const;
-
-export const scales = {
-  MD: "md",
-  SM: "sm",
-} as const;
-
-export type Scale = (typeof scales)[keyof typeof scales];
 
 export type Variant = (typeof variants)[keyof typeof variants];
 

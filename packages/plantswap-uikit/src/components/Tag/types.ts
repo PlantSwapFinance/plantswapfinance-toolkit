@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
 import type { SpaceProps } from "styled-system";
+import type { Scales } from "../../types/scales";
+
+export { scales } from "../../types/scales";
+export type Scale = Scales;
 
 export const variants = {
   PRIMARY: "primary",
@@ -16,12 +20,6 @@ export const variants = {
   WARNING: "warning",
 } as const;
 
-export const scales = {
-  MD: "md",
-  SM: "sm",
-} as const;
-
-export type Scale = (typeof scales)[keyof typeof scales];
 export type Variant = (typeof variants)[keyof typeof variants];
 
 export interface TagProps extends SpaceProps {
