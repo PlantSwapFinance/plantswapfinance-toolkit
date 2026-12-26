@@ -30,14 +30,7 @@ export interface TokenPairImageProps extends BoxProps {
   secondaryImageProps?: Omit<ImageProps, "width" | "height">;
 }
 
-export interface TokenTrippleImageProps extends BoxProps {
-  primarySrc: string;
-  secondarySrc: string;
+export interface TokenTrippleImageProps extends TokenPairImageProps {
   thirdSrc: string;
-  variant?: Variant;
-  height: number;
-  width: number;
-  primaryImageProps?: Omit<ImageProps, "width" | "height">;
-  secondaryImageProps?: Omit<ImageProps, "width" | "height">;
   thirdImageProps?: Omit<ImageProps, "width" | "height">;
 }

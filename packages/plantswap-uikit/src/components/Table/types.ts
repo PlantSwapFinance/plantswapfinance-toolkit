@@ -8,30 +8,22 @@ export type ColumnType<T extends DataType> = {
   headerRender?: HeaderRenderType;
 };
 
-export type ColumnStateType<T extends DataType> = {
-  name: string;
+type SortedType = {
+  on: boolean;
+  asc?: boolean;
+};
+
+export type ColumnStateType<T extends DataType> = Pick<ColumnType<T>, "name" | "sort" | "headerRender"> & {
   label: string;
   hidden: boolean;
-  sort?: ((a: RowType<T>, b: RowType<T>) => number) | undefined;
-  sorted: {
-    on: boolean;
-    asc?: boolean;
-  };
-  headerRender?: HeaderRenderType;
+  sorted: SortedType;
 };
 
 export type HeaderRenderType = ({ label }: { label: React.ReactNode }) => React.ReactNode;
 
 // this is the type saved as state and returned
-export type HeaderType<T extends DataType> = {
-  name: string;
-  label?: string;
-  hidden?: boolean;
-  sorted: {
-    on: boolean;
-    asc?: boolean;
-  };
-  sort?: ((a: RowType<T>, b: RowType<T>) => number) | undefined;
+export type HeaderType<T extends DataType> = Pick<ColumnType<T>, "name" | "label" | "hidden" | "sort"> & {
+  sorted: SortedType;
   render: () => React.ReactNode;
 };
 
@@ -69,33 +61,22 @@ export type CellType = {
   render: () => React.ReactNode;
 };
 
-export interface UseTableTypeParams<T extends DataType> {
-  columns: ColumnType<T>[];
-  data: T[];
-  options?: {
-    sortable?: boolean;
-    selectable?: boolean;
-    filter?: (row: RowType<T>[]) => RowType<T>[];
-    filterOn?: boolean;
-  };
-}
-
-export interface UseTablePropsType<T extends DataType> {
-  columns: ColumnType<T>[];
-  data: T[];
-  options?: {
-    sortable?: boolean;
-    selectable?: boolean;
-    filter?: (row: RowType<T>[]) => RowType<T>[];
-  };
-}
-
 export interface UseTableOptionsType<T extends DataType> {
   sortable?: boolean;
   selectable?: boolean;
   pagination?: boolean;
   sortColumn?: string;
   filter?: (row: RowType<T>[]) => RowType<T>[];
+}
+
+export interface UseTablePropsType<T extends DataType> {
+  columns: ColumnType<T>[];
+  data: T[];
+  options?: Pick<UseTableOptionsType<T>, "sortable" | "selectable" | "filter">;
+}
+
+export interface UseTableTypeParams<T extends DataType> extends UseTablePropsType<T> {
+  options?: UseTablePropsType<T>["options"] & { filterOn?: boolean };
 }
 
 export interface UseTableReturnType<T extends DataType> {
