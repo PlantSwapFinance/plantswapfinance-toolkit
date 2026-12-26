@@ -21,6 +21,17 @@ const external = (id) => {
   return !path.isAbsolute(id);
 };
 
+// @rollup/plugin-babel guards the hooks that serve its helpers module with an
+// id filter, and Rollup 5 never runs id filters on virtual ("\0") ids. The
+// helpers import was then left in the bundle, pointing at a module that does
+// not exist, and every consumer failed to load the package. The handlers check
+// the id themselves, so running them unfiltered is safe.
+const serveBabelHelpers = (plugin) => ({
+  ...plugin,
+  resolveId: plugin.resolveId.handler ?? plugin.resolveId,
+  load: plugin.load.handler ?? plugin.load,
+});
+
 // @rollup/plugin-typescript relied on the TypeScript compiler API
 // (ModuleKind/ts.sys) that TypeScript 7 no longer exposes through the
 // top-level "typescript" import. Babel transpiles TS without that API
@@ -33,6 +44,12 @@ const external = (id) => {
 export default {
   input: ENTRY,
   external,
+  // `external` already covers every real package, so an unresolved import means
+  // the published bundle would be broken. Rollup only warns about it.
+  onwarn(warning, warn) {
+    if (warning.code === "UNRESOLVED_IMPORT") throw new Error(warning.message);
+    warn(warning);
+  },
   output: [
     { file: pkg.main, format: "cjs" },
     { file: pkg.module, format: "es" },
@@ -43,30 +60,32 @@ export default {
       extensions: [".ts", ".tsx", ".js", ".jsx", ".mjs", ".json"],
     }),
     commonjs(),
-    babel({
-      babelHelpers: "bundled",
-      extensions: [".ts", ".tsx", ".js", ".jsx"],
-      // Ignore babel.config.js so its preset-env/styled-components preset
-      // doesn't bleed into the rollup pipeline (Babel 8's JSX parser would
-      // otherwise turn TS generic syntax like `<T>(...) =>` in plain `.ts`
-      // files into JSX parse errors).
-      configFile: false,
-      babelrc: false,
-      presets: [
-        ["@babel/preset-env", { targets: "> 0.25%, not dead" }],
-        "@babel/preset-typescript",
-      ],
-      overrides: [
-        {
-          test: /\.tsx$/,
-          // `development: false` pins the production `react/jsx-runtime`.
-          // Babel 8 otherwise follows NODE_ENV and emits `jsxDEV` from
-          // `react/jsx-dev-runtime`, which breaks Vite 8 consumers
-          // ("jsxDEV is not a function") and is not meant to ship.
-          presets: [["@babel/preset-react", { runtime: "automatic", development: false }]],
-          plugins: ["babel-plugin-styled-components"],
-        },
-      ],
-    }),
+    serveBabelHelpers(
+      babel({
+        babelHelpers: "bundled",
+        extensions: [".ts", ".tsx", ".js", ".jsx"],
+        // Ignore babel.config.js so its preset-env/styled-components preset
+        // doesn't bleed into the rollup pipeline (Babel 8's JSX parser would
+        // otherwise turn TS generic syntax like `<T>(...) =>` in plain `.ts`
+        // files into JSX parse errors).
+        configFile: false,
+        babelrc: false,
+        presets: [
+          ["@babel/preset-env", { targets: "> 0.25%, not dead" }],
+          "@babel/preset-typescript",
+        ],
+        overrides: [
+          {
+            test: /\.tsx$/,
+            // `development: false` pins the production `react/jsx-runtime`.
+            // Babel 8 otherwise follows NODE_ENV and emits `jsxDEV` from
+            // `react/jsx-dev-runtime`, which breaks Vite 8 consumers
+            // ("jsxDEV is not a function") and is not meant to ship.
+            presets: [["@babel/preset-react", { runtime: "automatic", development: false }]],
+            plugins: ["babel-plugin-styled-components"],
+          },
+        ],
+      }),
+    ),
   ],
 };
