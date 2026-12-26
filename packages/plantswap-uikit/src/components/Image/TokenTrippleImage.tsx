@@ -1,34 +1,20 @@
 import React from "react";
 import type { TokenTrippleImageProps } from "./types";
 import { variants } from "./types";
-import { StyledPrimaryImage, StyledSecondaryImage, StyledThirdImage } from "./styles";
-import Wrapper from "./Wrapper";
+import { StyledThirdImage } from "./styles";
+import TokenPairImage from "./TokenPairImage";
 
 const TokenTrippleImage: React.FC<TokenTrippleImageProps> = ({
-  primarySrc,
-  secondarySrc,
   thirdSrc,
   width,
-  height,
   variant = variants.DEFAULT,
-  primaryImageProps = {},
-  secondaryImageProps = {},
   thirdImageProps = {},
   ...props
 }) => {
-  const secondaryImageSize = Math.floor(width / 2);
   const thirdImageSize = Math.floor(width / 2);
 
   return (
-    <Wrapper position="relative" width={width} height={height} {...props}>
-      <StyledPrimaryImage variant={variant} src={primarySrc} width={width} height={height} {...primaryImageProps} />
-      <StyledSecondaryImage
-        variant={variant}
-        src={secondarySrc}
-        width={secondaryImageSize}
-        height={secondaryImageSize}
-        {...secondaryImageProps}
-      />
+    <TokenPairImage width={width} variant={variant} {...props}>
       <StyledThirdImage
         variant={variant}
         src={thirdSrc}
@@ -36,7 +22,7 @@ const TokenTrippleImage: React.FC<TokenTrippleImageProps> = ({
         height={thirdImageSize}
         {...thirdImageProps}
       />
-    </Wrapper>
+    </TokenPairImage>
   );
 };
 

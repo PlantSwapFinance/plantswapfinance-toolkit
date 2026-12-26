@@ -12,6 +12,7 @@ const TokenPairImage: React.FC<TokenPairImageProps> = ({
   variant = variants.DEFAULT,
   primaryImageProps = {},
   secondaryImageProps = {},
+  children,
   ...props
 }) => {
   const secondaryImageSize = Math.floor(width / 2);
@@ -26,6 +27,7 @@ const TokenPairImage: React.FC<TokenPairImageProps> = ({
         height={secondaryImageSize}
         {...secondaryImageProps}
       />
+      {children}
     </Wrapper>
   );
 };
