@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useMemo, useState } from "react";
 import styled from "styled-components";
 import Overlay from "../../components/Overlay/Overlay";
+import useDialogFocus from "./useDialogFocus";
 import type { Handler, InjectedProps } from "./types";
 
 interface ModalsContext {
@@ -24,6 +25,10 @@ const ModalWrapper = styled.div`
   bottom: 0;
   left: 0;
   z-index: ${({ theme }) => theme.zIndices.modal - 1};
+
+  &:focus {
+    outline: none;
+  }
 `;
 
 export const Context = createContext<ModalsContext>({
@@ -46,12 +51,6 @@ const ModalProvider: React.FC<ModalProviderProps> = ({ children }) => {
   const [nodeId, setNodeId] = useState("");
   const [closeOnOverlayClick, setCloseOnOverlayClick] = useState(true);
 
-  const handlePresent = useCallback((node: React.ReactNode, newNodeId: string) => {
-    setModalNode(node);
-    setIsOpen(true);
-    setNodeId(newNodeId);
-  }, []);
-
   const handleDismiss = useCallback(() => {
     setModalNode(undefined);
     setIsOpen(false);
@@ -63,6 +62,18 @@ const ModalProvider: React.FC<ModalProviderProps> = ({ children }) => {
       handleDismiss();
     }
   };
+
+  const { dialogRef, rememberFocus } = useDialogFocus(isOpen, handleOverlayDismiss);
+
+  const handlePresent = useCallback(
+    (node: React.ReactNode, newNodeId: string) => {
+      rememberFocus();
+      setModalNode(node);
+      setIsOpen(true);
+      setNodeId(newNodeId);
+    },
+    [rememberFocus],
+  );
 
   // Memoised so consumers of the context are not re-rendered on every render of
   // the provider.
@@ -82,7 +93,7 @@ const ModalProvider: React.FC<ModalProviderProps> = ({ children }) => {
   return (
     <Context.Provider value={contextValue}>
       {isOpen && (
-        <ModalWrapper>
+        <ModalWrapper ref={dialogRef} tabIndex={-1}>
           <Overlay show onClick={handleOverlayDismiss} />
           {React.isValidElement(modalNode) &&
             React.cloneElement(modalNode as React.ReactElement<InjectedProps>, {

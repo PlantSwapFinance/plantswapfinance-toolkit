@@ -284,7 +284,10 @@ it("renders ConnectModal correctly", () => {
    }
 
    <div
+       aria-label="Connect Wallet"
+       aria-modal="true"
        class="c0 c1"
+       role="dialog"
      >
        <div
          class="c2"

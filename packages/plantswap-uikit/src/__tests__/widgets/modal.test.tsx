@@ -134,7 +134,10 @@ it("renders correctly", () => {
    }
 
    <div
+       aria-label="Title"
+       aria-modal="true"
        class="c0 c1"
+       role="dialog"
      >
        <div
          class="c2"

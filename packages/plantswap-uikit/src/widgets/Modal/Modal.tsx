@@ -18,7 +18,7 @@ const Modal: React.FC<ModalProps> = ({
 }) => {
   const theme = useTheme();
   return (
-    <ModalContainer minWidth={minWidth} {...props}>
+    <ModalContainer role="dialog" aria-modal aria-label={title} minWidth={minWidth} {...props}>
       <ModalHeader background={getThemeValue(`colors.${headerBackground}`, headerBackground)(theme) as string}>
         <ModalTitle>
           {onBack && <ModalBackButton onBack={onBack} />}
