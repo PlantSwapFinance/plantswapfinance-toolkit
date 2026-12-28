@@ -54,6 +54,18 @@ import { ResetCSS } from '@plantswap/uikit'
 <ResetCSS />
 ```
 
+### Wallet modals in other languages
+
+`useWalletModal` takes the texts of its modals as an optional last argument. Any text you leave
+out stays in English.
+
+```tsx
+const { onPresentConnectModal } = useWalletModal(login, logout, account, {
+  connectWallet: t("Connect Wallet"),
+  yourWallet: t("Your wallet"),
+});
+```
+
 ### Error boundary
 
 `ErrorBoundary` catches render, lifecycle and constructor errors thrown by its descendants and

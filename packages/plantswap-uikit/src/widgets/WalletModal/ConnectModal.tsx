@@ -10,12 +10,14 @@ import { Button } from "../../components/Button";
 import { ModalBody, ModalCloseButton, ModalContainer, ModalHeader, ModalTitle } from "../Modal";
 import WalletCard, { MoreWalletCard } from "./WalletCard";
 import config, { walletLocalStorageKey } from "./config";
-import type { Config, Login } from "./types";
+import defaultLabels from "./labels";
+import type { Config, Login, WalletModalLabels } from "./types";
 
 interface Props {
   login: Login;
   onDismiss?: () => void;
   displayCount?: number;
+  labels?: Partial<WalletModalLabels>;
 }
 
 const WalletWrapper = styled(Box)`
@@ -48,17 +50,18 @@ const getPreferredConfig = (walletConfig: Config[]) => {
   ];
 };
 
-const ConnectModal: React.FC<Props> = ({ login, onDismiss = () => null, displayCount = 3 }) => {
+const ConnectModal: React.FC<Props> = ({ login, onDismiss = () => null, displayCount = 3, labels }) => {
+  const { connectWallet, more, noWallet, learnHowToConnect } = { ...defaultLabels, ...labels };
   const [showMore, setShowMore] = useState(false);
   const theme = useTheme();
   const sortedConfig = getPreferredConfig(config);
   const displayListConfig = showMore ? sortedConfig : sortedConfig.slice(0, displayCount);
 
   return (
-    <ModalContainer role="dialog" aria-modal aria-label="Connect Wallet" minWidth="320px">
+    <ModalContainer role="dialog" aria-modal aria-label={connectWallet} minWidth="320px">
       <ModalHeader background={getThemeValue("colors.gradients.bubblegum")(theme) as string}>
         <ModalTitle>
-          <Heading>Connect Wallet</Heading>
+          <Heading>{connectWallet}</Heading>
         </ModalTitle>
         <ModalCloseButton onDismiss={onDismiss} />
       </ModalHeader>
@@ -70,12 +73,12 @@ const ConnectModal: React.FC<Props> = ({ login, onDismiss = () => null, displayC
                 <WalletCard walletConfig={wallet} login={login} onDismiss={onDismiss} />
               </Box>
             ))}
-            {!showMore && <MoreWalletCard onClick={() => setShowMore(true)} />}
+            {!showMore && <MoreWalletCard label={more} onClick={() => setShowMore(true)} />}
           </Grid>
         </WalletWrapper>
         <Box p="24px">
           <Text textAlign="center" color="textSubtle" as="p" mb="16px">
-            Haven&#39;t got a crypto wallet yet?
+            {noWallet}
           </Text>
           <Button
             as="a"
@@ -84,7 +87,7 @@ const ConnectModal: React.FC<Props> = ({ login, onDismiss = () => null, displayC
             width="100%"
             {...getExternalLinkProps()}
           >
-            Learn How to Connect
+            {learnHowToConnect}
           </Button>
         </Box>
       </ModalBody>
