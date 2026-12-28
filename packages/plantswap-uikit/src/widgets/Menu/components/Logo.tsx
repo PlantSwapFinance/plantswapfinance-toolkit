@@ -3,6 +3,7 @@ import styled, { css, keyframes } from "styled-components";
 import { Link } from "react-router-dom";
 import { LogoIcon } from "../../../components/Svg";
 import Flex from "../../../components/Box/Flex";
+import { useLabels } from "../../../components/Labels/LabelsContext";
 import { HamburgerIcon, HamburgerCloseIcon, LogoIcon as LogoWithText } from "../icons";
 import MenuButton from "./MenuButton";
 
@@ -57,6 +58,7 @@ const StyledAnchor = styled.a`
 `;
 
 const Logo: React.FC<Props> = ({ isPushed, togglePush, isDark, href }) => {
+  const { toggleMenu, homePage } = useLabels();
   const isAbsoluteUrl = href.startsWith("http");
   const innerLogo = (
     <>
@@ -67,7 +69,7 @@ const Logo: React.FC<Props> = ({ isPushed, togglePush, isDark, href }) => {
 
   return (
     <Flex>
-      <MenuButton aria-label="Toggle menu" onClick={togglePush} mr="24px">
+      <MenuButton aria-label={toggleMenu} onClick={togglePush} mr="24px">
         {isPushed ? (
           <HamburgerCloseIcon width="24px" color="textSubtle" />
         ) : (
@@ -75,11 +77,11 @@ const Logo: React.FC<Props> = ({ isPushed, togglePush, isDark, href }) => {
         )}
       </MenuButton>
       {isAbsoluteUrl ? (
-        <StyledAnchor href={href} aria-label="Plant home page">
+        <StyledAnchor href={href} aria-label={homePage}>
           {innerLogo}
         </StyledAnchor>
       ) : (
-        <StyledLink to={href} aria-label="Plant home page">
+        <StyledLink to={href} aria-label={homePage}>
           {innerLogo}
         </StyledLink>
       )}

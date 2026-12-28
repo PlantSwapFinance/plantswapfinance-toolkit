@@ -14,6 +14,7 @@ export * from "./components/FallingSprouts";
 export * from "./components/Heading";
 export * from "./components/Image";
 export * from "./components/Input";
+export * from "./components/Labels";
 export * from "./components/Layouts";
 export * from "./components/Link";
 export * from "./components/Message";
