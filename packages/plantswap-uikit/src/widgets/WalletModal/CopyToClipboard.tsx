@@ -3,9 +3,11 @@ import styled from "styled-components";
 import Text from "../../components/Text/Text";
 import { CopyIcon } from "../../components/Svg";
 import filterDomProps from "../../util/filterDomProps";
+import defaultLabels from "./labels";
 
 interface Props {
   toCopy: string;
+  copiedLabel?: string;
   children?: React.ReactNode;
 }
 
@@ -29,7 +31,7 @@ const Tooltip = styled.div.withConfig(filterDomProps)<{ isTooltipDisplayed: bool
   opacity: 0.7;
 `;
 
-const CopyToClipboard: React.FC<Props> = ({ toCopy, children, ...props }) => {
+const CopyToClipboard: React.FC<Props> = ({ toCopy, copiedLabel = defaultLabels.copied, children, ...props }) => {
   const [isTooltipDisplayed, setIsTooltipDisplayed] = useState(false);
 
   const copyToClipboardWithCommand = (content: string) => {
@@ -64,7 +66,7 @@ const CopyToClipboard: React.FC<Props> = ({ toCopy, children, ...props }) => {
     >
       {children}
       <CopyIcon width="20px" color="primary" ml="4px" />
-      <Tooltip isTooltipDisplayed={isTooltipDisplayed}>Copied</Tooltip>
+      <Tooltip isTooltipDisplayed={isTooltipDisplayed}>{copiedLabel}</Tooltip>
     </StyleButton>
   );
 };
