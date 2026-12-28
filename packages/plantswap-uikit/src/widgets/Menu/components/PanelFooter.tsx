@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import { CogIcon } from "../../../components/Svg";
 import IconButton from "../../../components/Button/IconButton";
+import { useLabels } from "../../../components/Labels/LabelsContext";
 import { MENU_ENTRY_HEIGHT } from "../config";
 import type { PanelProps, PushedProps } from "../types";
 import PlantPrice from "./PlantPrice";
@@ -44,10 +45,12 @@ const PanelFooter: React.FC<Props> = ({
   langs,
   setLang,
 }) => {
+  const { openSettingsMenu } = useLabels();
+
   if (!isPushed) {
     return (
       <Container>
-        <IconButton variant="text" onClick={() => pushNav(true)} aria-label="Open settings menu">
+        <IconButton variant="text" onClick={() => pushNav(true)} aria-label={openSettingsMenu}>
           <CogIcon />
         </IconButton>
       </Container>

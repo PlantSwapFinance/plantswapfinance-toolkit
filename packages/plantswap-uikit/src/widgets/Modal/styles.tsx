@@ -4,6 +4,7 @@ import Flex from "../../components/Box/Flex";
 import { Box } from "../../components/Box";
 import { ArrowBackIcon, CloseIcon } from "../../components/Svg";
 import { IconButton } from "../../components/Button";
+import { useLabels } from "../../components/Labels/LabelsContext";
 import type { ModalProps } from "./types";
 import filterDomProps from "../../util/filterDomProps";
 
@@ -26,17 +27,25 @@ export const ModalBody = styled(Flex)`
   overflow-y: auto;
 `;
 
-export const ModalCloseButton: React.FC<{ onDismiss: ModalProps["onDismiss"] }> = ({ onDismiss }) => (
-  <IconButton variant="text" onClick={onDismiss} aria-label="Close the dialog">
-    <CloseIcon color="primary" />
-  </IconButton>
-);
+export const ModalCloseButton: React.FC<{ onDismiss: ModalProps["onDismiss"] }> = ({ onDismiss }) => {
+  const { closeDialog } = useLabels();
 
-export const ModalBackButton: React.FC<{ onBack: ModalProps["onBack"] }> = ({ onBack }) => (
-  <IconButton variant="text" onClick={onBack} aria-label="Go back" mr="8px">
-    <ArrowBackIcon color="primary" />
-  </IconButton>
-);
+  return (
+    <IconButton variant="text" onClick={onDismiss} aria-label={closeDialog}>
+      <CloseIcon color="primary" />
+    </IconButton>
+  );
+};
+
+export const ModalBackButton: React.FC<{ onBack: ModalProps["onBack"] }> = ({ onBack }) => {
+  const { goBack } = useLabels();
+
+  return (
+    <IconButton variant="text" onClick={onBack} aria-label={goBack} mr="8px">
+      <ArrowBackIcon color="primary" />
+    </IconButton>
+  );
+};
 
 export const ModalContainer = styled(Box)<{ minWidth: string }>`
   overflow: hidden;

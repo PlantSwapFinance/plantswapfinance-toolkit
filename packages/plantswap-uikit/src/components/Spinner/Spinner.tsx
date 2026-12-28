@@ -1,5 +1,6 @@
 import React from "react";
 import styled, { css, keyframes } from "styled-components";
+import { useLabels } from "../Labels/LabelsContext";
 import { SproutIcon } from "../Svg";
 import type { SpinnerProps } from "./types";
 
@@ -84,29 +85,33 @@ const Plant = styled.div`
 
 const leaves = Array.from({ length: LEAF_COUNT }, (_, i) => i);
 
-const Spinner: React.FC<SpinnerProps> = ({ size = 112 }) => (
-  <Container $size={size} role="status" aria-label="Loading">
-    <Disc />
-    <Wreath viewBox="-50 -50 100 100" aria-hidden="true">
-      {leaves.map((i) => (
-        <g key={i} transform={`rotate(${(360 / LEAF_COUNT) * i}) translate(0 -43)`}>
-          <Leaf style={{ animationDelay: `${(-1.6 / LEAF_COUNT) * i}s` }}>
-            <path
-              d="M0 -7 C6 -3 6 4 0 8 C-6 4 -6 -3 0 -7Z"
-              fill={i % 2 ? "#399349" : "#47B85B"}
-              stroke={OUTLINE}
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-            <path d="M0 -4 V6" stroke={OUTLINE} strokeWidth="1" strokeLinecap="round" opacity="0.6" />
-          </Leaf>
-        </g>
-      ))}
-    </Wreath>
-    <Plant>
-      <SproutIcon width={`${size * 0.42}px`} />
-    </Plant>
-  </Container>
-);
+const Spinner: React.FC<SpinnerProps> = ({ size = 112 }) => {
+  const { loading } = useLabels();
+
+  return (
+    <Container $size={size} role="status" aria-label={loading}>
+      <Disc />
+      <Wreath viewBox="-50 -50 100 100" aria-hidden="true">
+        {leaves.map((i) => (
+          <g key={i} transform={`rotate(${(360 / LEAF_COUNT) * i}) translate(0 -43)`}>
+            <Leaf style={{ animationDelay: `${(-1.6 / LEAF_COUNT) * i}s` }}>
+              <path
+                d="M0 -7 C6 -3 6 4 0 8 C-6 4 -6 -3 0 -7Z"
+                fill={i % 2 ? "#399349" : "#47B85B"}
+                stroke={OUTLINE}
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <path d="M0 -4 V6" stroke={OUTLINE} strokeWidth="1" strokeLinecap="round" opacity="0.6" />
+            </Leaf>
+          </g>
+        ))}
+      </Wreath>
+      <Plant>
+        <SproutIcon width={`${size * 0.42}px`} />
+      </Plant>
+    </Container>
+  );
+};
 
 export default Spinner;

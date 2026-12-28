@@ -66,6 +66,23 @@ const { onPresentConnectModal } = useWalletModal(login, logout, account, {
 });
 ```
 
+### Screen reader labels in other languages
+
+Some buttons and the spinner have a label that only screen readers announce. Wrap the app,
+including its `ModalProvider`, in `LabelsProvider` to translate them. Any label you leave out stays
+in English.
+
+```tsx
+import { LabelsProvider } from "@plantswap/uikit";
+
+<LabelsProvider labels={{ closeDialog: t("Close the dialog"), loading: t("Loading") }}>
+  <ModalProvider>{children}</ModalProvider>
+</LabelsProvider>;
+```
+
+The labels are `openSettingsMenu`, `toggleMenu`, `homePage`, `closeDialog`, `goBack`,
+`toggleExpandableContent` and `loading`.
+
 ### Error boundary
 
 `ErrorBoundary` catches render, lifecycle and constructor errors thrown by its descendants and
