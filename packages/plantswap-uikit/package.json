@@ -1,6 +1,6 @@
 {
   "name": "@plantswap/uikit",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "React components, hooks, and light and dark themes of PlantSwap, a DeFi app on BNB Smart Chain",
   "keywords": [
     "plantswap",
